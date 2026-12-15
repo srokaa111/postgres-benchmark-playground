@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:17
+    container_name: postgres-playground
+    environment:
+      POSTGRES_USER: playground
+      POSTGRES_PASSWORD: playground
+      POSTGRES_DB: playground
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./sql/init:/docker-entrypoint-initdb.d:ro
+      - ./sql/experiments:/experiments:ro
+
+volumes:
+  postgres_data:
